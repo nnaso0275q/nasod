@@ -1,3 +1,5 @@
+"use client";
+
 import {
   MapPin,
   Building2,
@@ -8,8 +10,10 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 type UniversityCardProps = {
+  id: number;
   name: string;
   location: string;
   image: string;
@@ -30,6 +34,7 @@ const getIconForUniversity = (name: string) => {
 };
 
 export function UniversityCard({
+  id,
   name,
   location,
   image,
@@ -39,7 +44,12 @@ export function UniversityCard({
   deadline,
   nextCycle,
 }: UniversityCardProps) {
+  const router = useRouter();
   const Icon = getIconForUniversity(name);
+
+  const handleViewDetails = () => {
+    router.push(`/universities/${id}`);
+  };
 
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
@@ -113,18 +123,13 @@ export function UniversityCard({
           )}
         </div>
 
-        {status === "closed" ? (
-          <Button variant="outline" className="w-full bg-transparent" disabled>
-            Applications Closed
-          </Button>
-        ) : (
-          <Button
-            variant="outline"
-            className="w-full border-[#00BCD4] text-[#00BCD4] hover:bg-[#00BCD4] hover:text-white bg-transparent"
-          >
-            View Details
-          </Button>
-        )}
+        <Button
+          onClick={handleViewDetails}
+          variant="outline"
+          className="w-full border-[#00BCD4] text-[#00BCD4] hover:bg-[#00BCD4] hover:text-white bg-transparent"
+        >
+          View Details
+        </Button>
       </div>
     </Card>
   );

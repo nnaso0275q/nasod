@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { HeroSection } from "@/components/hero-section";
-import { SearchCard } from "../_nasocomponent/search-card";
-import { PopularUniversities } from "../_nasocomponent/popular-universities";
-import { CallToAction } from "../_nasocomponent/call-to-action";
-import { Footer } from "../_nasocomponent/footer";
+import { SearchCard } from "../(nasod)/_nasocomponent/search-card";
+import { PopularUniversities } from "../(nasod)/_nasocomponent/popular-universities";
+import { CallToAction } from "../(nasod)/_nasocomponent/call-to-action";
+import { Footer } from "../(nasod)/_nasocomponent/footer";
 
 function PageContent() {
   return (
@@ -22,7 +22,7 @@ function PageContent() {
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header></Header>
       <main>
         <Suspense fallback={null}>
           <PageContent />

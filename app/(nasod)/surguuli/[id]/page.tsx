@@ -1,3 +1,4 @@
+"use client"
 import {
   Search,
   MapPin,
@@ -14,8 +15,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { universities } from "@/app/data/universities";
 
-export default function StanfordUniversityPage() {
+
+interface Params {
+  params: { id: string };
+}
+
+export default function UniversityDetailPage({ params }: Params) {
+    const id = parseInt(params.id, 10);
+  const uni = universities.find((u) => u.id === id);
+
+  if (!uni) return <div>University not found</div>;
+
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
@@ -79,11 +91,12 @@ export default function StanfordUniversityPage() {
           <div className="flex items-end justify-between">
             <div>
               <h1 className="text-5xl font-bold text-white mb-3">
-                Stanford University
+                {/* Stanford University */}
+                {uni.name}
               </h1>
               <div className="flex items-center gap-2 text-white/90">
                 <MapPin className="h-4 w-4" />
-                <span>Стэнфорд, Калифорниа</span>
+                <span>{uni.location}</span>
               </div>
             </div>
             <div className="flex gap-3">
